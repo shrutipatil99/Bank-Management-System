@@ -5,19 +5,19 @@ A desktop banking application built with Java, Swing, JDBC, and Oracle Database.
 ## Screenshots
 
 ### Login Screen
-![Login Screen](screenshots/login.png)
+![Login Screen](screenshots/login.PNG)
 
 ### Signup
-![Signup Screen](screenshots/signup.png)
+![Signup Screen](screenshots/signup.PNG)
 
 ### Transactions Menu
-![Transactions Menu](screenshots/dashboard.png)
+![Transactions Menu](screenshots/dashboard.PNG)
 
 ### Deposit
-![Deposit](screenshots/deposit.png)
+![Deposit](screenshots/deposit.PNG)
 
 ### Pin Change
-![Pin Change](screenshots/pinchange.png)
+![Pin Change](screenshots/pinchange.PNG)
 
 ## Features
 

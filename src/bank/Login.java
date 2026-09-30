@@ -1,4 +1,3 @@
-
 package bank;
 
 import java.awt.Color;
@@ -21,7 +20,7 @@ import javax.swing.border.Border;
 import javax.swing.border.LineBorder;
 import javax.swing.border.TitledBorder;
 
-public class Login extends JFrame implements ActionListener {
+public class Login extends JFrame implements ActionListener {			//JFrame is class of swing library and create window,  ActionListener is interface and its handle button click events
 
     JLabel lbImage, lblWelcome;
     JButton btnLogin, btnClear, btnSignUp;
@@ -29,19 +28,23 @@ public class Login extends JFrame implements ActionListener {
     JTextField tfCardNo;
     JPasswordField pfPinNo;
     
+    //to track login attempts max 3
     private int loginAttempts = 0;
 
+    //constructor
     public Login() {
+    	
+    	//window setup
         setTitle("Bank Management System");
         setSize(700, 450);
         setLocation(300, 150);
         setUndecorated(true);
         setLayout(null);
 
-        ImageIcon i1 = new ImageIcon(ClassLoader.getSystemResource("icons/atm1.jpg"));
-        Image i2 = i1.getImage().getScaledInstance(700, 450, Image.SCALE_DEFAULT);
-        ImageIcon i3 = new ImageIcon(i2);
-        lbImage = new JLabel(i3);
+        ImageIcon i1 = new ImageIcon(ClassLoader.getSystemResource("icons/atm1.jpg"));		//load image from folder 
+        Image i2 = i1.getImage().getScaledInstance(700, 450, Image.SCALE_DEFAULT);			//resize, method channing
+        ImageIcon i3 = new ImageIcon(i2);													//convert back to imageicon
+        lbImage = new JLabel(i3);														// put image inside label
         lbImage.setBounds(0, 0, 700, 450);
         add(lbImage);
 
@@ -51,10 +54,12 @@ public class Login extends JFrame implements ActionListener {
         lblWelcome.setBounds(165, 45, 530, 36);
         lbImage.add(lblWelcome);
 
+        //input field creation custom method card, pin
         createField("Card Number", 194, 120, false, lbImage);
+        
         createField("PIN Number", 194, 203, true, lbImage);
 
-        // Buttons
+        // create buttons
         btnLogin = new JButton("LOGIN");
         btnLogin.setBounds(181, 313, 97, 35);
         lbImage.add(btnLogin);
@@ -67,12 +72,12 @@ public class Login extends JFrame implements ActionListener {
         btnSignUp.setBounds(422, 313, 97, 35);
         lbImage.add(btnSignUp);
 
-        // Style buttons
+        // Style buttons using one method styleButton() for all 3
         styleButton(btnLogin);
         styleButton(btnClear);
         styleButton(btnSignUp);
 
-        // Add listeners (ONLY ONCE ✅)
+        // Adding  listeners
         btnLogin.addActionListener(this);
         btnClear.addActionListener(this);
         btnSignUp.addActionListener(this);
@@ -80,14 +85,13 @@ public class Login extends JFrame implements ActionListener {
         setVisible(true);
     }
 
-    
-    
     private void styleButton(JButton btn) {
         btn.setFont(new Font("Segoe UI", Font.BOLD, 14));
         btn.setForeground(Color.WHITE);
         btn.setFocusPainted(false);
         btn.setOpaque(true);
 
+        // different color for each button
         if (btn.getText().equals("LOGIN")) {
             btn.setBackground(new Color(70, 130, 180)); // Blue
         } else if (btn.getText().equals("CLEAR")) {
@@ -99,7 +103,7 @@ public class Login extends JFrame implements ActionListener {
         btn.setBorder(new LineBorder(btn.getBackground(), 1, true));
     }
 
-    //  Create input fields
+    //  createField() method 
     public void createField(String labelText, int x, int y, boolean isPassword, JLabel parent) {
 
         JTextField field;
@@ -136,9 +140,9 @@ public class Login extends JFrame implements ActionListener {
 
         field.setBorder(normalBorder);
         
-     //   adding limitation for digit using addKeyListener
+     //  input restriction - adding limitation for digit using addKeyListener
         if (labelText.equals("Card Number")) {
-            tfCardNo.addKeyListener(new java.awt.event.KeyAdapter() {
+            tfCardNo.addKeyListener(new java.awt.event.KeyAdapter() {		//anonymous inner class- KeyAdapter
                 public void keyTyped(java.awt.event.KeyEvent e) {
                     char c = e.getKeyChar();
                     if (!Character.isDigit(c) || tfCardNo.getText().length() >= 16) {
@@ -159,6 +163,7 @@ public class Login extends JFrame implements ActionListener {
             });
         }
 
+        //placeholder logic
         field.addFocusListener(new FocusAdapter() {
 
             public void focusGained(FocusEvent e) {
@@ -174,7 +179,7 @@ public class Login extends JFrame implements ActionListener {
             public void focusLost(FocusEvent e) {
                 if (field.getText().isEmpty()) {
                     field.setText(labelText);
-                    field.setForeground(Color.WHITE); // FIXED ✅
+                    field.setForeground(Color.WHITE); // fixed
                     field.setBorder(normalBorder);
                     isPlaceholder[0] = true;
                 }
@@ -184,23 +189,25 @@ public class Login extends JFrame implements ActionListener {
         parent.add(field);
     }
 
-    //  Button Actions
+    //  actionPerformed() - core business logic
     @Override
-    public void actionPerformed(ActionEvent ae) {
+    public void actionPerformed(ActionEvent ae) {			// called when any button is clicked
 
+    	//ae.getSource() identifies which button triggered the event. bcz btnLogin, btnClear, btnSignUp share one actionPerformed() method
             if (ae.getSource() == btnLogin) {
 
             	try {
-            		
+            	//get input	
                 String cardNo = tfCardNo.getText();
                 String pinNo = new String(pfPinNo.getPassword());
-                String hashedPin = HashUtil.hashPin(pinNo);
+                
+                String hashedPin = HashUtil.hashPin(pinNo);			//bcz don't store plain pin
 
                
              // Card validation
-                if(cardNo.equals("") || cardNo.equals("Card Number")) {
+                if(cardNo.equals("") || cardNo.equals("Card Number")) {			//empty check
                     JOptionPane.showMessageDialog(null, "Please enter Card Number");
-                    return;
+                    return; 						//immediately exits the method when invalid input is detected
                 }
                 //format validation only 16 digit
                 if(!cardNo.matches("\\d{16}")) {
@@ -209,7 +216,7 @@ public class Login extends JFrame implements ActionListener {
                 }
 
                 // PIN validation
-                if(pinNo.equals("") || pinNo.equals("PIN Number")) {				//equals() use exact match
+                if(pinNo.equals("") || pinNo.equals("PIN Number")) {				//equals() use exact actual content match
                     JOptionPane.showMessageDialog(null, "Please enter PIN");
                     return;
                 }
@@ -220,7 +227,7 @@ public class Login extends JFrame implements ActionListener {
                 }
             
                 	
-                //  Database check
+                //  Database query check
                 ConnectionFactory cf = new ConnectionFactory();
                 
                 //Problem is SQL Injection,risk Unauthorized login,Data theft and damage bcz we use anything
@@ -229,19 +236,19 @@ public class Login extends JFrame implements ActionListener {
 				*/
                 
                 //  SAFE QUERY (PreparedStatement) prevent above problem
-                String query = "SELECT * FROM Login WHERE CardNumber=? AND PINNumber=?";
+                String query = "SELECT * FROM Login WHERE CardNumber=? AND PINNumber=?";		//?-> placeholder-empty slot
                 java.sql.PreparedStatement ps = cf.con.prepareStatement(query);
                 
-                ps.setString(1, cardNo);
+                ps.setString(1, cardNo);				//postion&value
                 ps.setString(2, hashedPin);
                 
-                ResultSet rs = ps.executeQuery();
+                ResultSet rs = ps.executeQuery();		//after run this java internally complete the query, here query didn't add  direct in text, thats why no sql injection
                 
-                if (rs.next()) {
+                if (rs.next()) {						//checks if a matching row exists in the database
 
-                    loginAttempts = 0; // reset on success
+                    loginAttempts = 0; 					// reset the login attempts, hide the login window,
                     setVisible(false);
-                    new Transactions(cardNo).setVisible(true); // don't pass PIN
+                    new Transactions(cardNo).setVisible(true); // don't pass PIN security risk to expose pin
 
                 } else {
 

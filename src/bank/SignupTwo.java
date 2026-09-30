@@ -41,7 +41,8 @@ public class SignupTwo extends JFrame implements ActionListener {
 		lbReligion.setBounds(65,100,200,30);
 		add(lbReligion);
 		
-		String religion[]= {"","Hindu","Christian","Muslim","Sikh","Jain","Buddhist","Other"};		//check online and change
+		//JComboBox defaults to showing the first element of the array. By placing an empty string first
+		String religion[]= {"","Hindu","Christian","Muslim","Sikh","Jain","Buddhist","Other"};		
 		JcbReligion=new JComboBox(religion);
 		JcbReligion.setBackground(Color.WHITE);
 		JcbReligion.setFont(new Font("Arial",Font.BOLD,15));
@@ -110,13 +111,15 @@ public class SignupTwo extends JFrame implements ActionListener {
 		tfPANNumber.setBounds(250,275,350,23);
 		add(tfPANNumber);
 		
-		((javax.swing.text.AbstractDocument) tfPANNumber.getDocument())
-		.setDocumentFilter(new javax.swing.text.DocumentFilter() {
-		    public void insertString(FilterBypass fb, int offset, String text, javax.swing.text.AttributeSet attr)
+		//Anonymous Inner Class
+		((javax.swing.text.AbstractDocument) tfPANNumber.getDocument())			//document object create and  cast it in  AbstractDocument 
+		.setDocumentFilter(new javax.swing.text.DocumentFilter() {				//setDocumentFilter() method called, after creating new  anonymous DocumentFilter object 
+		    public void insertString(FilterBypass fb, int offset, String text, javax.swing.text.AttributeSet attr)		//insertString() method override 
 		            throws javax.swing.text.BadLocationException {
-		        super.insertString(fb, offset, text.toUpperCase(), attr);
+		        super.insertString(fb, offset, text.toUpperCase(), attr);		//convert text into uppercase and insert 
 		    }
 
+		    //replace() is called when there's already text in the field, and you select it (highlight it) and type something new
 		    public void replace(FilterBypass fb, int offset, int length, String text, javax.swing.text.AttributeSet attrs)
 		            throws javax.swing.text.BadLocationException {
 		        super.replace(fb, offset, length, text.toUpperCase(), attrs);

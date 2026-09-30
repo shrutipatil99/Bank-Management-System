@@ -22,6 +22,9 @@ public class Withdrawal extends JFrame implements ActionListener {
 	JButton btnBack , btnWithdrawal;
 	JLabel lbMaxWithdrawal,lbWithdrawalAmt;
 	
+	
+	/*final is unchangeable value (fixed). static is belongs to class, so one copy shared with all across objects, 
+	static variable write with class name. private is access modifier which covers encapsulation, restricts access from outside the class. */
 	private static final int MAX_WITHDRAWAL = 10000;
 	
 	//String pin;
@@ -80,7 +83,7 @@ public class Withdrawal extends JFrame implements ActionListener {
 	}
 	@Override
 	public void actionPerformed(ActionEvent ae) {
-		int withdrawAmount = 0;   // declare here (global for method)
+		int withdrawAmount = 0;   // is declared at the top of the method because we can access it all over inside the method.
 		
 		if(ae.getSource() == btnWithdrawal) {
 
@@ -128,7 +131,8 @@ public class Withdrawal extends JFrame implements ActionListener {
 		            rs.close();
 		            ps.close();
 		            cf.con.close();
-		            return;
+		            return;				//Agar main return pehle karti, toh connection kabhi close nahi hota — 
+		            						//return ke baad jo hai wo skip hoke next block mein jata,
 		        }
 
 		        String query2 = "INSERT INTO bank(cardNumber, transaction_date, type, amount) VALUES (?, SYSDATE, ?, ?)";
@@ -152,7 +156,7 @@ public class Withdrawal extends JFrame implements ActionListener {
 
 		    } catch(Exception e) {
 		        e.printStackTrace();
-		        JOptionPane.showMessageDialog(null, "Transaction failed. Please try again.");
+		        JOptionPane.showMessageDialog(null, "Transaction failed. Please try again.");		// its improvement, user don't kown about backend error
 		    }
 		}
 		else if(ae.getSource() == btnBack) {

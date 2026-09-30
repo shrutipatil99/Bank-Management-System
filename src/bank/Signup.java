@@ -28,9 +28,9 @@ public class Signup extends JFrame implements ActionListener {
 		
 		JDateChooser dateChooser;
 		
-		//random class use to add application numbers 
-		Random r= new Random();			//(cntl+shift+o) import pacakge added 
-		long randNum=r.nextLong()%9000+1000;		//%9000+1000 this use reduce length of number bcz long means it take many number
+		//random is java built-in class use to generate random numbers  
+		Random r= new Random();			
+		long randNum=r.nextLong()%9000+1000;		// nextLong() it gives big random number positive ya negative  & %9000 is modulus operator,gives a remainder between 0 and 8999 Adding 1000 shifts this range up, so the final result always falls between 1000 and 9999 — ensuring a controlled 4-digit number."
 		String number="" +Math.abs(randNum);		//Math.abs this is convert -ve number to +ve number
 		
 	//Non param constructor
@@ -52,7 +52,7 @@ public class Signup extends JFrame implements ActionListener {
 		lbFullname.setBounds(70,100,200,30);
 		add(lbFullname);
 		
-		tfFullname=new JTextField(20);
+		tfFullname=new JTextField(20);				//initial set visual width of text field as 20,
 		tfFullname.setFont(new Font("Arial",Font.BOLD,15));
 		tfFullname.setBounds(200,100,400,23);
 		add(tfFullname);
@@ -266,7 +266,9 @@ public class Signup extends JFrame implements ActionListener {
 				}
 
 				String DOB = ((JTextField)dateChooser.getDateEditor().getUiComponent()).getText();
-				
+												//dateChooser.getDateEditor() — date editor gives object , .getUiComponent()- gives editor UI component & this return method generic Component type(bcz java don't no exactly what it is) 
+												//(JTextField) — type casting we forcing java the component we get that consider as jTextfield bcz we know internally its jtextfleid
+												//getText - after casting into JTextfleid we call getText method 
 				/*
 				String Gender=null;
 				if(rMale.isSelected()) {
@@ -285,7 +287,7 @@ public class Signup extends JFrame implements ActionListener {
 				}
 				*/
 
-				if(bgGender.getSelection() == null) {
+				if(bgGender.getSelection() == null) {     		// getSelection() returns null when the user hasn't selected any radio button in the group yet.
 				    JOptionPane.showMessageDialog(null, "Please select Gender");
 				    return;
 				}
@@ -300,9 +302,9 @@ public class Signup extends JFrame implements ActionListener {
 					return;
 				}   */
 				
-				//only wants valid email like @gmail.com, @yahoo.com etc
+				//only wants valid email like @gmail.com, @yahoo.com format  etc
 				
-				String Email = tfEmail.getText().trim();
+				String Email = tfEmail.getText().trim();			//trim() use to remove extra space from start and end
 
 				// ✅ empty check
 				if(Email.equals("")) {

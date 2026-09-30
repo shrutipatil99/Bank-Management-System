@@ -21,9 +21,8 @@ public class Deposit extends JFrame implements ActionListener{
 	JLabel lbDeposit;
 	
 	
-	
 	//String pin;
-	String cardNumber;
+	String cardNumber;				//better to keep private bcz cover encapsulation
 	
 	public Deposit(String cardNumber) {
 		setLayout(null);
@@ -31,9 +30,15 @@ public class Deposit extends JFrame implements ActionListener{
 		this.cardNumber=cardNumber;
 		
 		
-		
 		ImageIcon i1=new ImageIcon(ClassLoader.getSystemResource("icons/ATM Mainscreen1.jpg"));
-		Image i2=i1.getImage().getScaledInstance(1000,850, Image.SCALE_DEFAULT);
+		
+		/*i1.getImage() is an instance method, returns an Image object.Later on that object,we can immediately call another method 
+		(getScaledInstance()) on that same line. This is called method chaining.*/
+		
+		Image i2=i1.getImage().getScaledInstance(1000,850, Image.SCALE_DEFAULT);	
+											/*is a static constant (fixed value), because the Image class represents the scaling algorithm 
+											 to use to resize images,t's static — accessed via class name,witout object creation */
+											 
 		ImageIcon i3=new ImageIcon(i2);
 		JLabel lbImage=new JLabel(i3);
 		lbImage.setBounds(0,0,900,800);
@@ -45,7 +50,7 @@ public class Deposit extends JFrame implements ActionListener{
 		lbDeposit.setBounds(200, 290, 400, 30);
 		lbImage.add(lbDeposit);
 		
-		tfDeposit=new JTextField();
+		tfDeposit=new JTextField();					//initial set visual width of text field as default later set using setbound(),
 		tfDeposit.setFont(new Font("Raleway",Font.BOLD,16));
 		tfDeposit.setBounds(190, 350, 250, 25);
 		lbImage.add(tfDeposit);
@@ -88,11 +93,14 @@ public class Deposit extends JFrame implements ActionListener{
 					return;
 				}
 				
-				if (!amount.matches("\\d+")) {
+				//possible to throw NumberFormatException bcz string can have character if we din't handle this with regex
+				if (!amount.matches("\\d+")) {				//\d+ means n numbers of digit, no restriction.
 				    JOptionPane.showMessageDialog(null, "Enter valid numeric amount");
 				    return;
 				}
 				
+				//amount is under String variable, so in database we're adding only integer — to convert string to int we use parseInt here. 
+				//parseInt is a static method of the Integer class."
 				int amountInt = Integer.parseInt(amount);
 				if (amountInt <= 0) {
 				    JOptionPane.showMessageDialog(null, "Amount must be greater than 0");
@@ -118,9 +126,11 @@ public class Deposit extends JFrame implements ActionListener{
 
 					ps.executeUpdate();
 					
-					ps.close();
+					//here in try block is risky, because when an error or exception occurs, it directly goes to the catch block
 					
-					cf.con.close();
+					ps.close();		// used because PreparedStatement uses some resources like data, so it's necessary to close it.
+					
+					cf.con.close();		//used to close the database connection, because the database allows limited simultaneous access
 					
 					JOptionPane.showMessageDialog(null, "Rs. "+amountInt+" Deposited successfully");
 					setVisible(false);
@@ -132,7 +142,8 @@ public class Deposit extends JFrame implements ActionListener{
 			
 			else if(ae.getSource()==btnBack) {
 				setVisible(false);
-				new Transactions(cardNumber).setVisible(true);
+				new Transactions(cardNumber).setVisible(true);		//Creating every time new object is unnecessary memory usage 
+																	//after creating one object that one is not reusable.
 			}
 		}
 		catch(Exception e) {

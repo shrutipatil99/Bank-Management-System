@@ -222,14 +222,15 @@ public class SignupThree extends JFrame implements ActionListener{
 		//this only take 16 digit
 		StringBuilder card = new StringBuilder("4");
         for (int i = 0; i < 15; i++) {
-            card.append(random.nextInt(10));
+            card.append(random.nextInt(10));			//nextInt(10) generates a random integer between 0 and 9 (10 is exclusive)
         }
 
         String CardNumber = card.toString();
 
-        // FORMAT CARD
-        String formattedCard = CardNumber.replaceAll("(.{4})", "$1-");
-        formattedCard = formattedCard.substring(0, formattedCard.length() - 1);
+        // FORMAT CARD  . matches any character , () creates a group, {4} means exactly 4 characters from that group. 
+        //$1 inserts back the 4-character group followed by a hyphen(-)  later result like 4865-9365-2543-2436-
+        String formattedCard = CardNumber.replaceAll("(.{4})", "$1-");			//replaceAll repeats this pattern repeatedly in the whole string,
+        formattedCard = formattedCard.substring(0, formattedCard.length() - 1);  	//basically this nline for remove the last hypen(-) attached in group character above
 
         // PIN 
         String PinNumber = String.valueOf(1000 + random.nextInt(9000));
@@ -237,12 +238,13 @@ public class SignupThree extends JFrame implements ActionListener{
 
 		
 		String ServiceReq="";
+		
+		//here using if all time bcz we need to check all services(checkbox), if use else if then loop never goes forword and
+		//didn't check further statement if once its true
 		if(cbAtm.isSelected()) {
 			ServiceReq=ServiceReq+"ATM Card";
 		}
 		
-		//here using if all time bcz we need to check all services(checkbox), if use else if then loop never goes forword and
-		//didn't check further statement if once its true
 		if(cbInternetBanking.isSelected()) {
 			ServiceReq=ServiceReq+"NetBanking";
 		}
